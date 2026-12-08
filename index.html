@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lunch · Hammarby kaj</title>
+<meta name="claude:search" content="A daily lunch board for restaurants near Hammarby kaj in Stockholm, such as Christers Matsal, Eatery Lumafabriken, NollEttan, Café Freddo and Sjöstadens Marina, plus fixed lunch menus from sushi, pizza and grill places. Pick a weekday to see that day's dishes, prices and what is included. One card per restaurant, also known as dagens lunch or a lunch menu.">
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: light-dark(#f4f2ee, #16181c); --card: light-dark(#ffffff, #1f2227); --ink: light-dark(#1f2328, #e8e6e3);
+    --muted: light-dark(#646a73, #9aa0a8); --line: light-dark(#e6e2da, #30343b); --chip: light-dark(#efece6, #2a2e35);
+    --warn-bg: light-dark(#fff4d6, #3a3118); --warn-ink: light-dark(#7a5300, #f0cf7a);
+    --err-bg: light-dark(#fde8e6, #3d1f1c); --err-ink: light-dark(#8a1f11, #f3a89c);
+    --veg: light-dark(#2e7d32, #7cc47f); --fisk: light-dark(#1565c0, #7fb2ec); --kott: light-dark(#a33a2a, #e8907f);
+    --pasta: light-dark(#9a6b00, #e0b558); --special: light-dark(#fbf6e9, #2b2a22);
+  }
+  :root[data-theme=light] { color-scheme: light; }
+  :root[data-theme=dark] { color-scheme: dark; }
+  * { box-sizing: border-box; min-width: 0; }
+  html, body { height: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); overflow: hidden; display: flex; flex-direction: column;
+         font: 15px/1.45 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }
+  header { flex: none; padding: 18px 24px 10px; display: flex; flex-wrap: wrap;
+           align-items: flex-end; justify-content: space-between; gap: 10px 24px; }
+  .controls { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+  .arrows { display: flex; gap: 6px; }
+  .arrows button { font: inherit; font-size: 18px; line-height: 1; width: 36px; height: 34px; cursor: pointer;
+                   border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 10px; }
+  .arrows button:disabled { opacity: .35; cursor: default; }
+  button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  h1 { margin: 0; font-size: 26px; font-weight: 650; letter-spacing: -0.01em; }
+  .sub { color: var(--muted); margin-top: 2px; }
+  nav { display: flex; gap: 6px; flex-wrap: wrap; }
+  nav button { font: inherit; border: 1px solid var(--line); background: var(--card); color: var(--ink);
+               border-radius: 999px; padding: 5px 14px; cursor: pointer; }
+  nav button.today { border-color: var(--ink); }
+  nav button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  /* The board: one column per restaurant, side by side; it scrolls sideways, each column scrolls down. */
+  main { flex: 1; min-height: 0; display: flex; gap: 16px; align-items: flex-start;
+         overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain;
+         scroll-snap-type: x mandatory; scroll-padding-inline: 24px; padding: 2px 24px 14px; }
+  main > .msg { flex: 1; }
+  .card { flex: 0 0 min(340px, calc(100vw - 64px)); max-height: 100%; display: flex; flex-direction: column;
+          scroll-snap-align: start; background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+          overflow: hidden; border-top: 5px solid var(--accent); }
+  .card-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior-y: contain; scrollbar-width: thin; }
+  @media (max-width: 600px) { .arrows { display: none; } header { padding-top: 14px; } }
+  .card .foot { flex: none; }
+  .same { display: inline-block; margin-top: 6px; font-size: 12px; color: var(--muted);
+          border: 1px solid var(--line); border-radius: 999px; padding: 0 8px; }
+  .card-head { flex: none; padding: 14px 18px 10px; border-bottom: 1px solid var(--line); }
+  .card-head h2 { margin: 0; font-size: 19px; font-weight: 650; }
+  .card-head h2 a { color: inherit; text-decoration: none; }
+  .card-head h2 a:hover { text-decoration: underline; }
+  .meta { color: var(--muted); font-size: 13.5px; margin-top: 2px; }
+  .meta b { color: var(--ink); font-weight: 600; }
+  .includes { color: var(--muted); font-size: 13px; margin-top: 4px; }
+  ul.dishes { list-style: none; margin: 0; padding: 6px 0; }
+  ul.dishes li { padding: 8px 18px; display: grid; grid-template-columns: 1fr auto; gap: 0 10px; }
+  ul.dishes li + li { border-top: 1px dashed var(--line); }
+  ul.dishes li.special { background: var(--special); }
+  .dname { font-weight: 600; }
+  .ddesc { color: var(--muted); font-size: 13.5px; grid-column: 1; }
+  .side { grid-row: 1 / span 2; grid-column: 2; display: flex; flex-direction: column; align-items: flex-end; gap: 3px; }
+  .tag { font-size: 11.5px; font-weight: 650; letter-spacing: .02em; text-transform: uppercase;
+         padding: 1px 7px; border-radius: 6px; background: var(--chip); }
+  .tag.Veg { color: var(--veg); } .tag.Fisk { color: var(--fisk); } .tag.Kött { color: var(--kott); }
+  .tag.Pasta { color: var(--pasta); } .tag.Vegan { color: var(--veg); }
+  .price { font-size: 13px; color: var(--muted); white-space: nowrap; }
+  .section-title { padding: 10px 18px 0; font-size: 12px; font-weight: 650; text-transform: uppercase;
+                   letter-spacing: .05em; color: var(--muted); }
+  details { border-top: 1px solid var(--line); }
+  summary { padding: 10px 18px; cursor: pointer; color: var(--muted); font-size: 13.5px; }
+  details ul.dishes { padding-top: 0; }
+  .msg { margin: 12px 18px; padding: 10px 12px; border-radius: 9px; font-size: 14px; }
+  .msg.warn { background: var(--warn-bg); color: var(--warn-ink); }
+  .msg.err { background: var(--err-bg); color: var(--err-ink); }
+  .msg.empty { color: var(--muted); padding-left: 0; }
+  .foot { padding: 8px 18px 12px; color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--line); }
+  .foot a { color: inherit; }
+  footer { flex: none; padding: 0 24px 12px; color: var(--muted); font-size: 12.5px; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Lunch vid Hammarby kaj</h1>
+    <div class="sub" id="sub"></div>
+  </div>
+  <div class="controls">
+    <nav id="days" aria-label="Dag"></nav>
+    <div class="arrows">
+      <button type="button" id="prev" aria-label="Föregående restaurang">‹</button>
+      <button type="button" id="next" aria-label="Nästa restaurang">›</button>
+    </div>
+  </div>
+</header>
+<main id="cards" aria-label="Restauranger"></main>
+<footer id="footer"></footer>
+<script>
+{
+// Local copy: lunch.py embeds the data here. Published page: DATA stays null and menus.json is loaded.
+const EMBEDDED = /*__DATA__*/null;
+let DATA = EMBEDDED;
+let loadError = null;
+
+const DAY_SV = ["söndag", "måndag", "tisdag", "onsdag", "torsdag", "fredag", "lördag"];
+const MON_SV = ["januari", "februari", "mars", "april", "maj", "juni", "juli", "augusti", "september", "oktober", "november", "december"];
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+
+const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+function isoWeek(d) {
+  const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+  const day = t.getUTCDay() || 7;
+  t.setUTCDate(t.getUTCDate() + 4 - day);
+  const y0 = new Date(Date.UTC(t.getUTCFullYear(), 0, 1));
+  return Math.ceil(((t - y0) / 86400000 + 1) / 7);
+}
+function el(tag, attrs = {}, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v == null || v === false) continue;
+    if (k === "class") e.className = v; else if (k === "style") e.style.cssText = v; else e.setAttribute(k, v);
+  }
+  for (const k of kids.flat()) if (k != null && k !== false) e.append(k);
+  return e;
+}
+const fmtTime = s => s ? new Date(s).toLocaleString("sv-SE", { weekday: "short", hour: "2-digit", minute: "2-digit" }) : "?";
+
+// Which day to show: today on weekdays; on weekends, next Monday. Recomputed when the date changes.
+let todayIso, monday, selected;
+function setToday() {
+  const now = new Date(); now.setHours(12, 0, 0, 0);
+  let def = now;
+  if (now.getDay() === 6) def = addDays(now, 2);
+  if (now.getDay() === 0) def = addDays(now, 1);
+  if (todayIso === iso(now)) return false;
+  todayIso = iso(now);
+  monday = addDays(def, 1 - def.getDay());
+  selected = new Date(def);
+  return true;
+}
+setToday();
+
+function dishList(items, defaultPrice) {
+  return el("ul", { class: "dishes" }, items.map(d => {
+    const showPrice = d.price && !(defaultPrice || "").startsWith(`${d.price} kr`);
+    return el("li", { class: d.special ? "special" : null },
+      el("div", { class: "dname" }, d.name),
+      (d.tag || showPrice) ? el("div", { class: "side" },
+        d.tag ? el("span", { class: `tag ${d.tag}` }, d.tag) : null,
+        showPrice ? el("span", { class: "price" }, `${d.price} kr`) : null) : null,
+      d.desc ? el("div", { class: "ddesc" }, d.desc) : null);
+  }));
+}
+
+function card(r, dayIso, week) {
+  const items = (r.days || {})[dayIso];
+  const body = [];
+  if (r.error) {
+    body.push(el("div", { class: "msg err" }, "Kunde inte hämta menyn: ", r.error, ". ",
+      el("a", { href: r.url, target: "_blank", rel: "noopener" }, "Öppna restaurangens sida")));
+  } else if (r.fixed) {
+    // same menu every day: only the sections below
+  } else if (items && items.length) {
+    body.push(dishList(items, r.price));
+  } else if (r.week && r.week !== week) {
+    body.push(el("div", { class: "msg warn" }, r.week_guessed
+      ? `Ingen meny för vecka ${week} ännu (menyn ändrades senast vecka ${r.week}).`
+      : `Ingen meny för vecka ${week} ännu (sidan visar vecka ${r.week}).`));
+  } else {
+    body.push(el("div", { class: "msg empty" }, "Ingen lunch angiven för den här dagen."));
+  }
+  if (!r.error && (r.fixed || !r.week || r.week === week)) {
+    for (const s of r.weekly || []) {
+      body.push(el("div", { class: "section-title" }, s.title), dishList(s.items, r.price));
+    }
+  }
+  for (const s of r.extras || []) {
+    body.push(el("details", {}, el("summary", {}, `${s.title} (${s.items.length})`), dishList(s.items, r.price)));
+  }
+  if (r.fetch_error) body.push(el("div", { class: "msg warn" }, r.fetch_error));
+  const footBits = [];
+  if (r.note) footBits.push(r.note, " · ");
+  footBits.push("Hämtad ", fmtTime(r.fetched), " · ", el("a", { href: r.url, target: "_blank", rel: "noopener" }, "Källa"));
+  return el("section", { class: "card", style: `--accent:${r.accent || "#888"}` },
+    el("div", { class: "card-head" },
+      el("h2", {}, el("a", { href: r.url, target: "_blank", rel: "noopener" }, r.name)),
+      el("div", { class: "meta" }, r.address, r.price ? [" · ", el("b", {}, r.price)] : null),
+      r.includes ? el("div", { class: "includes" }, "Ingår: ", r.includes) : null,
+      r.fixed ? el("span", { class: "same" }, "Samma meny varje dag") : null),
+    el("div", { class: "card-body" }, body),
+    el("div", { class: "foot" }, footBits));
+}
+
+function render() {
+  const dayIso = iso(selected);
+  const week = isoWeek(selected);
+  const isToday = dayIso === todayIso;
+  document.getElementById("sub").textContent =
+    `${isToday ? "Idag, " : ""}${isToday ? DAY_SV[selected.getDay()] : cap(DAY_SV[selected.getDay()])} ${selected.getDate()} ${MON_SV[selected.getMonth()]} · vecka ${week}`;
+  const nav = document.getElementById("days");
+  nav.replaceChildren(...[0, 1, 2, 3, 4].map(i => {
+    const d = addDays(monday, i);
+    const b = el("button", { type: "button", class: iso(d) === todayIso ? "today" : null,
+      "aria-pressed": String(iso(d) === dayIso), title: iso(d) },
+      iso(d) === todayIso ? "Idag" : cap(DAY_SV[d.getDay()].slice(0, 3)));
+    b.onclick = () => { selected = d; render(); };
+    return b;
+  }));
+  const cards = document.getElementById("cards");
+  if (!DATA) {
+    cards.replaceChildren(el("div", { class: loadError ? "msg err" : "msg empty" },
+      loadError ? `Kunde inte ladda menyerna (${loadError}). Försök ladda om sidan.` : "Laddar menyer…"));
+    return;
+  }
+  const ordered = [...DATA.restaurants.filter(r => !r.fixed), ...DATA.restaurants.filter(r => r.fixed)];
+  cards.replaceChildren(...ordered.map(r => card(r, dayIso, week)));
+  updateArrows();
+  document.getElementById("footer").textContent =
+    `Menyerna hämtades ${fmtTime(DATA.generated)} från restaurangernas egna webbplatser. Uppdateras automatiskt varje vardagsmorgon.`;
+}
+
+async function load() {
+  if (EMBEDDED) return;
+  try {
+    const res = await fetch("menus.json", { cache: "no-store" });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const d = await res.json();
+    if (!d || !Array.isArray(d.restaurants)) throw new Error("unexpected data");
+    DATA = d; loadError = null;
+  } catch (e) {
+    if (!DATA) loadError = e.message || String(e);
+  }
+}
+
+// Sideways navigation: one column per step (buttons, arrow keys).
+const board = document.getElementById("cards");
+const prevBtn = document.getElementById("prev"), nextBtn = document.getElementById("next");
+function step(dir) {
+  const col = board.querySelector(".card");
+  const w = col ? col.getBoundingClientRect().width + 16 : board.clientWidth * 0.8;
+  board.scrollBy({ left: dir * w, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+}
+function updateArrows() {
+  prevBtn.disabled = board.scrollLeft <= 2;
+  nextBtn.disabled = board.scrollLeft + board.clientWidth >= board.scrollWidth - 2;
+}
+prevBtn.onclick = () => step(-1);
+nextBtn.onclick = () => step(1);
+board.addEventListener("scroll", updateArrows, { passive: true });
+const onResize = new ResizeObserver(updateArrows);
+onResize.observe(board);
+document.addEventListener("keydown", e => {
+  if (e.altKey || e.ctrlKey || e.metaKey || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+  if (e.key === "ArrowRight") { step(1); e.preventDefault(); }
+  if (e.key === "ArrowLeft") { step(-1); e.preventDefault(); }
+});
+
+render();
+load().then(render);
+// Every 15 minutes: move to the new day after midnight; reload the data (or the local file).
+const tick = setInterval(async () => {
+  if (EMBEDDED) { location.reload(); return; }
+  setToday();
+  await load();
+  render();
+}, 15 * 60 * 1000);
+}
+</script>
+</body>
+</html>
