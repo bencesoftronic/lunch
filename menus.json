@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-16T08:35:10",
+ "generated": "2026-12-16T10:34:27",
  "restaurants": [
   {
    "week": 51,
@@ -437,7 +437,7 @@
    "address": "Hammarby Fabriksväg 33",
    "accent": "#b5651d",
    "error": null,
-   "fetched": "2026-12-16T08:31:06"
+   "fetched": "2026-12-16T10:31:03"
   },
   {
    "week": 51,
@@ -596,7 +596,7 @@
    "address": "Lumaparksvägen 7",
    "accent": "#2e7d5b",
    "error": null,
-   "fetched": "2026-12-16T08:31:13"
+   "fetched": "2026-12-16T10:31:20"
   },
   {
    "week": 51,
@@ -842,7 +842,7 @@
    "address": "Hammarbybacken 27",
    "accent": "#2b6a94",
    "error": null,
-   "fetched": "2026-12-16T08:31:17"
+   "fetched": "2026-12-16T10:31:24"
   },
   {
    "id": "freddo",
@@ -1355,7 +1355,7 @@
    "address": "Hammarby Kajgata 18",
    "accent": "#5b4b8a",
    "error": null,
-   "fetched": "2026-12-16T08:33:31"
+   "fetched": "2026-12-16T10:33:38"
   },
   {
    "fixed": true,
@@ -1453,19 +1453,166 @@
    "address": "Hammarby kaj 38",
    "accent": "#b23a3a",
    "error": null,
-   "fetched": "2026-12-16T08:33:34"
+   "fetched": "2026-12-16T10:33:41"
   },
   {
-   "id": "spisa",
    "fixed": true,
+   "week": null,
+   "price": "139 kr pizza",
+   "includes": null,
+   "days": {},
+   "weekly": [],
+   "extras": [
+    {
+     "title": "Alla pizzor · 139 kr",
+     "items": [
+      {
+       "name": "Västerbotten",
+       "desc": "Crème fraiche, västerbottensost, mozzarella, lök, champinjoner",
+       "tag": null,
+       "price": null,
+       "special": false
+      },
+      {
+       "name": "Salami",
+       "desc": "Tomatsås, mozzarella, salami, skinka",
+       "tag": null,
+       "price": null,
+       "special": false
+      },
+      {
+       "name": "Salsiccia",
+       "desc": "Tomatchilisås, mozzarella, salsiccia, rödlök, chili",
+       "tag": null,
+       "price": null,
+       "special": false
+      },
+      {
+       "name": "Chèvre",
+       "desc": "Crème fraiche, chèvre, mozzarella, honung, valnötter, ruccola",
+       "tag": null,
+       "price": null,
+       "special": false
+      },
+      {
+       "name": "Kyckling",
+       "desc": "Tomatsås, mozzarella, cheddar, paprika, rödlök, champinjoner, kyckling",
+       "tag": null,
+       "price": null,
+       "special": false
+      },
+      {
+       "name": "Oxpytt",
+       "desc": "Crème fraîche, mozzarella, oxpytt, paprika, rödbetor, parmesan, bearnaisesås",
+       "tag": null,
+       "price": null,
+       "special": false
+      },
+      {
+       "name": "Potatis",
+       "desc": "Crème fraiche, mozzarella, pesto, potatis, vitlök, kronärtskocka, olivolja",
+       "tag": null,
+       "price": null,
+       "special": false
+      },
+      {
+       "name": "Tonfisk räkor",
+       "desc": "Crème fraiche, mozzarella, gröna oliver, räkor, vitlök, tonfisk, paprika",
+       "tag": null,
+       "price": null,
+       "special": false
+      },
+      {
+       "name": "Grönsaker",
+       "desc": "Tomatsås, mozzarella, paprika, grillad aubergine, grillad zucchini, svarta oliver",
+       "tag": null,
+       "price": null,
+       "special": false
+      },
+      {
+       "name": "Ost skinka",
+       "desc": "Tomatsås, mozzarella, skinka",
+       "tag": null,
+       "price": null,
+       "special": false
+      },
+      {
+       "name": "Nutella",
+       "desc": "Crème fraîche, mozzarella, nutella, banan, valnötter, florsocker",
+       "tag": null,
+       "price": null,
+       "special": false
+      }
+     ]
+    },
+    {
+     "title": "Veganska pizzor",
+     "items": [
+      {
+       "name": "Falafel",
+       "desc": "Pesto, falafel, mozzarella- & cheddarsmak, paprika, rödlök, körsbärstomater, grillad aubergine, ruccola",
+       "tag": "Vegan",
+       "price": null,
+       "special": false
+      },
+      {
+       "name": "Vegofärs",
+       "desc": "Tomat- & chilisås, mozzarella- & cheddarsmak, vegofärs, rödlök, grillad paprika",
+       "tag": "Vegan",
+       "price": null,
+       "special": false
+      },
+      {
+       "name": "Färska grönsaker",
+       "desc": "Tomatsås, mozzarella- & cheddarsmak, champinjoner, rödlök, svarta oliver, kronärtskocka, körsbärstomater, paprika",
+       "tag": "Vegan",
+       "price": null,
+       "special": false
+      }
+     ]
+    },
+    {
+     "title": "Sallad bowls · 129 kr",
+     "items": [
+      {
+       "name": "Chèvresallad",
+       "desc": "Pasta, romansallad, svarta Oliver, gröna ärtor, morötter, rödbetor, honung, valnötter, balsamico",
+       "tag": null,
+       "price": null,
+       "special": false
+      },
+      {
+       "name": "Räksallad",
+       "desc": "Pasta, romansallad, gröna oliver, rödlök, gröna ärtor, handskalade räkor, ägg, alpha groddar, citron, färsk broccoli, solrosfrön",
+       "tag": null,
+       "price": null,
+       "special": false
+      },
+      {
+       "name": "Falaffelsallad",
+       "desc": "Pasta, romansallad, pesto, svarta oliver, körsbärstomater, rödlök, alpha groddar, vitlökssås",
+       "tag": null,
+       "price": null,
+       "special": false
+      },
+      {
+       "name": "Kycklingsallad",
+       "desc": "Pasta, romansallad, körsbärstomater, rödlök, alpha groddar, kyckling, krutonger, morötter, feta ost, grano Padano, caesar dressing",
+       "tag": null,
+       "price": null,
+       "special": false
+      }
+     ]
+    }
+   ],
+   "note": "Bygg din egen pizza eller välj en kombo",
+   "id": "spisa",
    "name": "Spisa Pizza",
    "url": "https://www.spisapizza.se/",
    "address": "Hammarby Allé 36",
    "accent": "#c77d1e",
-   "error": "timed out loading https://www.spisapizza.se/ (missing: page content)",
-   "days": {},
-   "weekly": [],
-   "extras": []
+   "error": null,
+   "fetched": "2026-12-16T10:34:18"
   },
   {
    "fixed": true,
@@ -1577,7 +1724,7 @@
    "address": "Hammarby Allé 57",
    "accent": "#5d4037",
    "error": null,
-   "fetched": "2026-12-16T08:35:02"
+   "fetched": "2026-12-16T10:34:20"
   },
   {
    "fixed": true,
@@ -2135,7 +2282,7 @@
    "address": "Hammarby Allé 46",
    "accent": "#d0674a",
    "error": null,
-   "fetched": "2026-12-16T08:35:10"
+   "fetched": "2026-12-16T10:34:27"
   }
  ]
 }
