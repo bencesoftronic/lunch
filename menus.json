@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-16T10:34:27",
+ "generated": "2026-12-17T08:31:39",
  "restaurants": [
   {
    "week": 51,
@@ -437,7 +437,7 @@
    "address": "Hammarby Fabriksväg 33",
    "accent": "#b5651d",
    "error": null,
-   "fetched": "2026-12-16T10:31:03"
+   "fetched": "2026-12-17T08:31:05"
   },
   {
    "week": 51,
@@ -596,7 +596,7 @@
    "address": "Lumaparksvägen 7",
    "accent": "#2e7d5b",
    "error": null,
-   "fetched": "2026-12-16T10:31:20"
+   "fetched": "2026-12-17T08:31:11"
   },
   {
    "week": 51,
@@ -842,29 +842,441 @@
    "address": "Hammarbybacken 27",
    "accent": "#2b6a94",
    "error": null,
-   "fetched": "2026-12-16T10:31:24"
+   "fetched": "2026-12-17T08:31:16"
   },
   {
+   "week": 51,
+   "price": "142 kr",
+   "includes": null,
+   "days": {
+    "2026-12-14": [
+     {
+      "name": "Jojjes Älgfärsbiff",
+      "desc": "med kokt potatis, gräddsås & rårörda lingon",
+      "tag": null,
+      "price": 142,
+      "special": false
+     }
+    ],
+    "2026-12-15": [
+     {
+      "name": "Kyckling schnitzel",
+      "desc": "med Mango crème & ugnstekt potatis",
+      "tag": null,
+      "price": 142,
+      "special": false
+     }
+    ],
+    "2026-12-16": [
+     {
+      "name": "Grekiska köttbullar",
+      "desc": "med potatis, rödvinssås, tzatziki",
+      "tag": null,
+      "price": 142,
+      "special": false
+     }
+    ],
+    "2026-12-17": [
+     {
+      "name": "Högrevsbiff",
+      "desc": "gratinerad med ost & tomat, klyft potatis och röktbacon crème",
+      "tag": null,
+      "price": 142,
+      "special": false
+     }
+    ],
+    "2026-12-18": [
+     {
+      "name": "Jojjes fylld kyckling",
+      "desc": "med örter och vitlökssmör Rostad potatis timjansky & feta ost",
+      "tag": null,
+      "price": 142,
+      "special": false
+     }
+    ]
+   },
+   "weekly": [
+    {
+     "title": "Veckans",
+     "items": [
+      {
+       "name": "Jojjes Mexicano Grönsaksbiff med potatisbullar och mangocurry crème",
+       "desc": "",
+       "tag": "Veg",
+       "price": 145,
+       "special": false
+      },
+      {
+       "name": "Rödspätta med kokt potatis och skagenröra",
+       "desc": "",
+       "tag": "Fisk",
+       "price": 149,
+       "special": false
+      },
+      {
+       "name": "Jojjes hamburgare",
+       "desc": "Högrevsbiff 150g med sallad, tomat, Dijonaise, rostad potatis & grillad lökcrème",
+       "tag": null,
+       "price": null,
+       "special": false
+      }
+     ]
+    }
+   ],
+   "extras": [
+    {
+     "title": "Varma rätter",
+     "items": [
+      {
+       "name": "Gyros",
+       "desc": "Kyckling gyros med rostad potatis, tzatziki, grekisk pitabröd",
+       "tag": null,
+       "price": 147,
+       "special": false
+      },
+      {
+       "name": "Freddos Pasta",
+       "desc": "Pasta med kycklingfilé, svampsås, lök, tomat, topad med Grana Padano",
+       "tag": null,
+       "price": 147,
+       "special": false
+      },
+      {
+       "name": "Pasta Al Forno",
+       "desc": "Penne pasta med köttfärssås (högrev) pomodoro toppad med mozzarella",
+       "tag": null,
+       "price": 147,
+       "special": false
+      },
+      {
+       "name": "Lasagne Bolognese",
+       "desc": "",
+       "tag": null,
+       "price": 148,
+       "special": false
+      }
+     ]
+    },
+    {
+     "title": "Sallader",
+     "items": [
+      {
+       "name": "Grekisk Sallad",
+       "desc": "Romansallad, tomat, gurka, rödlök, kalamata oliver, paprika, olivolja, Oregano, fetaost",
+       "tag": null,
+       "price": 149,
+       "special": false
+      },
+      {
+       "name": "Freddo´s Sallad",
+       "desc": "Romansallad, tomat, lök, bacon, permesan, Kycklingfilé, tryffelmajonäs, olivolja, balsamico",
+       "tag": null,
+       "price": 147,
+       "special": false
+      },
+      {
+       "name": "Cesarsallad",
+       "desc": "Med kyckling, bacon, romansallad, tomat, rödlök, Grana Padano & krutonger",
+       "tag": null,
+       "price": 145,
+       "special": false
+      },
+      {
+       "name": "Hälsotallrik",
+       "desc": "Quinoa, rädisor, tomat, oliver, lök, halloumi, kycklingfilé, vinägrett",
+       "tag": null,
+       "price": 148,
+       "special": false
+      },
+      {
+       "name": "HalloumiSallad",
+       "desc": "Med romansallad, tomat, gurka, rädisor, rödlök, Kalamata oliver, olivolja, oregano",
+       "tag": null,
+       "price": 145,
+       "special": false
+      }
+     ]
+    }
+   ],
+   "note": null,
    "id": "freddo",
    "name": "Café Freddo",
    "url": "https://cafefreddo.se/",
    "address": "Hammarby Allé 27",
    "accent": "#8e3b5f",
-   "error": "timed out loading https://cafefreddo.se/ (missing: page content)",
-   "days": {},
-   "weekly": [],
-   "extras": []
+   "error": null,
+   "fetched": "2026-12-17T08:31:18"
   },
   {
+   "week": 51,
+   "price": "159 kr",
+   "includes": "Salladsbuffe, bröd, måltidsdryck, kaffe & kaka",
+   "days": {
+    "2026-12-14": [
+     {
+      "name": "Pannbiff",
+      "desc": "Stekt lök, skysås & tärnad potatis",
+      "tag": null,
+      "price": 159,
+      "special": false
+     },
+     {
+      "name": "Stekt rödspättafilé",
+      "desc": "Panko, skagenröra & kokt potatis",
+      "tag": null,
+      "price": 159,
+      "special": false
+     },
+     {
+      "name": "Panerad fläskschnitzel",
+      "desc": "Rödvinssky, bearnaisesås & krispig potatis",
+      "tag": null,
+      "price": 159,
+      "special": false
+     },
+     {
+      "name": "Veckans pasta",
+      "desc": "Krämig köttfärssås med parmesan",
+      "tag": null,
+      "price": 159,
+      "special": false
+     },
+     {
+      "name": "Pasta",
+      "desc": "Broccoli, vitlök, paprika, grädde, parmesan & mozzarella",
+      "tag": "Veg",
+      "price": 159,
+      "special": false
+     },
+     {
+      "name": "Sista Lunchveckan vi ses igen vecka 3.",
+      "desc": "Restaurangen har öppet för Alacarte under tiden.\n\nVi önskar er alla en riktigt God Jul och ett Gott Nytt År!",
+      "tag": null,
+      "price": null,
+      "special": true
+     }
+    ],
+    "2026-12-15": [
+     {
+      "name": "Raggmunk",
+      "desc": "Stekt fläsk & rårörda lingon",
+      "tag": null,
+      "price": 159,
+      "special": false
+     },
+     {
+      "name": "Stekt fläsk",
+      "desc": "Löksås & kokt potatis",
+      "tag": null,
+      "price": 159,
+      "special": false
+     },
+     {
+      "name": "Halstrad gösfilé",
+      "desc": "Gräslöksås, rostade Haricots Verts & dillkoktpotatis",
+      "tag": null,
+      "price": 159,
+      "special": false
+     },
+     {
+      "name": "Panerad fläskschnitzel",
+      "desc": "Rödvinssky, bearnaisesås & krispig potatis",
+      "tag": null,
+      "price": 159,
+      "special": false
+     },
+     {
+      "name": "Veckans pasta",
+      "desc": "Krämig köttfärssås med parmesan",
+      "tag": null,
+      "price": 159,
+      "special": false
+     },
+     {
+      "name": "Pasta",
+      "desc": "Broccoli, vitlök, paprika, grädde, parmesan & mozzarella",
+      "tag": "Veg",
+      "price": 159,
+      "special": false
+     },
+     {
+      "name": "Sista Lunchveckan vi ses igen vecka 3.",
+      "desc": "Restaurangen har öppet för Alacarte under tiden.\n\nVi önskar er alla en riktigt God Jul och ett Gott Nytt År!",
+      "tag": null,
+      "price": null,
+      "special": true
+     }
+    ],
+    "2026-12-16": [
+     {
+      "name": "Ugnsbakad kycklingfilé",
+      "desc": "Parmesansås, baconströssel & örtris",
+      "tag": null,
+      "price": 159,
+      "special": false
+     },
+     {
+      "name": "Stekt torskfilé",
+      "desc": "Panko, citronröra med purjolök & pressad potatis",
+      "tag": null,
+      "price": 159,
+      "special": false
+     },
+     {
+      "name": "Panerad fläskschnitzel",
+      "desc": "Rödvinssky, bearnaisesås & krispig potatis",
+      "tag": null,
+      "price": 159,
+      "special": false
+     },
+     {
+      "name": "Veckans pasta",
+      "desc": "Krämig köttfärssås med parmesan",
+      "tag": null,
+      "price": 159,
+      "special": false
+     },
+     {
+      "name": "Raggmunk",
+      "desc": "Svamp, spenat, lök, sparris, tomat, rårörda lingon & parmesan",
+      "tag": "Veg",
+      "price": 159,
+      "special": false
+     }
+    ],
+    "2026-12-17": [
+     {
+      "name": "Pljeskavica",
+      "desc": "Ajvar, gräddfil, bearnaisesås, rödlök & rösti potatis",
+      "tag": null,
+      "price": 159,
+      "special": false
+     },
+     {
+      "name": "Stekt kummelfilé",
+      "desc": "Persiljesås, gratinerad tomat & kokt potatis",
+      "tag": null,
+      "price": 159,
+      "special": false
+     },
+     {
+      "name": "Panerad fläskschnitzel",
+      "desc": "Rödvinssky, bearnaisesås & krispig potatis",
+      "tag": null,
+      "price": 159,
+      "special": false
+     },
+     {
+      "name": "Veckans pasta",
+      "desc": "Krämig köttfärssås med parmesan",
+      "tag": null,
+      "price": 159,
+      "special": false
+     },
+     {
+      "name": "Pasta",
+      "desc": "Broccoli, vitlök, paprika, grädde, parmesan & mozzarella",
+      "tag": "Veg",
+      "price": 159,
+      "special": false
+     },
+     {
+      "name": "Pannkaksbuffè",
+      "desc": "Vi bjuder på pannkakor varje Torsdag!",
+      "tag": null,
+      "price": null,
+      "special": true
+     }
+    ],
+    "2026-12-18": [
+     {
+      "name": "Steak minute med black angus biff",
+      "desc": "Bearnaisesås, rödvinssky & pommes frites",
+      "tag": null,
+      "price": 179,
+      "special": false
+     },
+     {
+      "name": "Havets wallenbergare",
+      "desc": "Skirat smör, rårörda lingon, gröna ärtor & potatispuré",
+      "tag": null,
+      "price": 159,
+      "special": false
+     },
+     {
+      "name": "Panerad fläskschnitzel",
+      "desc": "Rödvinssky, bearnaisesås & krispig potatis",
+      "tag": null,
+      "price": 159,
+      "special": false
+     },
+     {
+      "name": "Pasta",
+      "desc": "Fetaoströra, tomatsås & blandsallad",
+      "tag": "Veg",
+      "price": 159,
+      "special": false
+     },
+     {
+      "name": "Sista Lunchveckan vi ses igen vecka 3.",
+      "desc": "Restaurangen har öppet för Alacarte under tiden.\n\nVi önskar er alla en riktigt God Jul och ett Gott Nytt År!",
+      "tag": null,
+      "price": null,
+      "special": true
+     }
+    ]
+   },
+   "weekly": [
+    {
+     "title": "Hela veckan",
+     "items": [
+      {
+       "name": "Fish’n chips",
+       "desc": "Tartarsås, citron & pommes frites",
+       "tag": null,
+       "price": 179,
+       "special": false
+      },
+      {
+       "name": "Cheese & bacon smash burgare",
+       "desc": "Dressing, sallad, lök, tomat, bacon, cheddarost, saltgurka & pommes frites",
+       "tag": null,
+       "price": 199,
+       "special": false
+      },
+      {
+       "name": "Halloumiburgare",
+       "desc": "Citronmajonnäs, sallad, picklad rödlök, avokado , saltgurka & pommes frites",
+       "tag": null,
+       "price": 199,
+       "special": false
+      },
+      {
+       "name": "Feta och olivsallad",
+       "desc": "Blandsallad, feta ost, oliver, rödlök, tomater & balsamvinäger",
+       "tag": null,
+       "price": 185,
+       "special": false
+      },
+      {
+       "name": "Från grillen",
+       "desc": "BLACK ANGUS ENTRECOTÉ  Vitlökssmör, rödvinssky & pommes frites; BLACK ANGUS RYGGBIFF  Bearnaisesås, rödvinssky & pommes frites",
+       "tag": null,
+       "price": 315,
+       "special": false
+      }
+     ]
+    }
+   ],
+   "extras": [],
+   "note": "Lunch 11:00–14:00",
    "id": "marina",
    "name": "Sjöstadens Marina",
    "url": "https://sjostadensmarina.com/dagens-lunch/",
    "address": "Kölnagatan 26",
    "accent": "#1f7a8c",
-   "error": "timed out loading https://sjostadensmarina.com/dagens-lunch/ (missing: page content)",
-   "days": {},
-   "weekly": [],
-   "extras": []
+   "error": null,
+   "fetched": "2026-12-17T08:31:20"
   },
   {
    "week": 51,
@@ -1355,7 +1767,7 @@
    "address": "Hammarby Kajgata 18",
    "accent": "#5b4b8a",
    "error": null,
-   "fetched": "2026-12-16T10:33:38"
+   "fetched": "2026-12-17T08:31:22"
   },
   {
    "fixed": true,
@@ -1453,7 +1865,7 @@
    "address": "Hammarby kaj 38",
    "accent": "#b23a3a",
    "error": null,
-   "fetched": "2026-12-16T10:33:41"
+   "fetched": "2026-12-17T08:31:25"
   },
   {
    "fixed": true,
@@ -1612,7 +2024,7 @@
    "address": "Hammarby Allé 36",
    "accent": "#c77d1e",
    "error": null,
-   "fetched": "2026-12-16T10:34:18"
+   "fetched": "2026-12-17T08:31:27"
   },
   {
    "fixed": true,
@@ -1724,7 +2136,7 @@
    "address": "Hammarby Allé 57",
    "accent": "#5d4037",
    "error": null,
-   "fetched": "2026-12-16T10:34:20"
+   "fetched": "2026-12-17T08:31:29"
   },
   {
    "fixed": true,
@@ -2282,7 +2694,7 @@
    "address": "Hammarby Allé 46",
    "accent": "#d0674a",
    "error": null,
-   "fetched": "2026-12-16T10:34:27"
+   "fetched": "2026-12-17T08:31:38"
   }
  ]
 }
