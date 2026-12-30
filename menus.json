@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-30T08:33:19",
+ "generated": "2026-12-30T10:32:41",
  "restaurants": [
   {
    "week": 53,
@@ -272,7 +272,7 @@
    "address": "Hammarby Fabriksväg 33",
    "accent": "#b5651d",
    "error": null,
-   "fetched": "2026-12-30T08:31:12"
+   "fetched": "2026-12-30T10:31:12"
   },
   {
    "id": "eatery",
@@ -529,7 +529,7 @@
    "address": "Hammarbybacken 27",
    "accent": "#2b6a94",
    "error": null,
-   "fetched": "2026-12-30T08:32:20"
+   "fetched": "2026-12-30T10:32:20"
   },
   {
    "week": 2,
@@ -656,7 +656,7 @@
    "address": "Hammarby Allé 27",
    "accent": "#8e3b5f",
    "error": null,
-   "fetched": "2026-12-30T08:32:23"
+   "fetched": "2026-12-30T10:32:22"
   },
   {
    "week": null,
@@ -685,7 +685,7 @@
    "address": "Kölnagatan 26",
    "accent": "#1f7a8c",
    "error": null,
-   "fetched": "2026-12-30T08:32:26"
+   "fetched": "2026-12-30T10:32:24"
   },
   {
    "week": 52,
@@ -1086,7 +1086,7 @@
    "address": "Hammarby Kajgata 18",
    "accent": "#5b4b8a",
    "error": null,
-   "fetched": "2026-12-30T08:32:28"
+   "fetched": "2026-12-30T10:32:26"
   },
   {
    "fixed": true,
@@ -1184,7 +1184,7 @@
    "address": "Hammarby kaj 38",
    "accent": "#b23a3a",
    "error": null,
-   "fetched": "2026-12-30T08:32:33"
+   "fetched": "2026-12-30T10:32:30"
   },
   {
    "fixed": true,
@@ -1343,7 +1343,7 @@
    "address": "Hammarby Allé 36",
    "accent": "#c77d1e",
    "error": null,
-   "fetched": "2026-12-30T08:33:08"
+   "fetched": "2026-12-30T10:32:32"
   },
   {
    "fixed": true,
@@ -1455,7 +1455,7 @@
    "address": "Hammarby Allé 57",
    "accent": "#5d4037",
    "error": null,
-   "fetched": "2026-12-30T08:33:10"
+   "fetched": "2026-12-30T10:32:33"
   },
   {
    "fixed": true,
@@ -2013,7 +2013,7 @@
    "address": "Hammarby Allé 46",
    "accent": "#d0674a",
    "error": null,
-   "fetched": "2026-12-30T08:33:19"
+   "fetched": "2026-12-30T10:32:40"
   }
  ]
 }
